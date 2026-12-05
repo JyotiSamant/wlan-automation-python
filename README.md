@@ -127,6 +127,162 @@ python wifi_ap_evaluator.py
 python wifi_connection_analyzer.py
 ```
 
+
+## Day 4: Wi-Fi Network Diagnostics Using Python
+
+### Overview
+
+For Day 4, I developed a Python-based network diagnostics script to check gateway connectivity, internet reachability, packet loss, and DNS resolution.
+
+The script uses Windows networking commands and Python modules to collect network information, execute connectivity tests, analyze ping results, and display PASS/FAIL statuses.
+
+### Script
+
+`wifi_network_diagnostics.py`
+
+### Features
+
+- **Default Gateway Discovery:** Uses `ipconfig` to identify the default gateway IP address.
+- **Gateway Connectivity Test:** Sends 10 ICMP ping requests to the default gateway.
+- **Packet Statistics:** Extracts packets sent, received, lost, and packet loss percentage using Regular Expressions.
+- **Latency Information:** Displays Windows ping output, including minimum, maximum, and average response times.
+- **Internet Connectivity Test:** Sends 4 ping requests to Google's public DNS IP address (`8.8.8.8`).
+- **DNS Resolution Test:** Uses Python's `socket` module to resolve `google.com` into an IP address.
+- **PASS/FAIL Reporting:** Displays test results based on connectivity and packet loss.
+- **Error Handling:** Handles missing commands, network configuration errors, and DNS resolution failures.
+
+### Technologies and Python Concepts
+
+- Python 3
+- `subprocess` module
+- `re` module (Regular Expressions)
+- `socket` module
+- Functions and conditional statements
+- Exception handling
+- Command-line output parsing
+
+### How to Run
+
+1. Open the project folder in VS Code or Command Prompt.
+2. Run the following command:
+
+```bash
+python wifi_network_diagnostics.py
+```
+
+3. Review the gateway, internet connectivity, packet statistics, and DNS test results.
+
+---
+
+### Test Scenarios and Results
+
+I performed two test scenarios to verify the script's behaviour under different network conditions.
+
+#### Scenario 1: Successful Network Connectivity
+
+**Test setup:** Ran the script while the network connection was available.
+
+**Observed results:**
+
+| Test | Result | Observation |
+|---|---|---|
+| Gateway Connectivity | PASS | 10 packets received, 0% loss |
+| Internet Connectivity | PASS | 4 packets received, 0% loss |
+| DNS Resolution | PASS | `google.com` resolved successfully |
+
+**Gateway packet statistics:**
+
+```text
+Packets Sent: 10
+Packets Received: 10
+Packets Lost: 0
+Packet Loss: 0%
+Gateway Test: PASS
+```
+
+**Internet test:**
+
+```text
+Internet Test: PASS
+```
+
+**DNS test:**
+
+```text
+Domain Name: google.com
+Resolved IP: 142.251.222.174
+DNS Test: PASS
+```
+
+**Result:** All three tests passed, confirming successful gateway communication, external IP reachability, and DNS resolution during this test.
+
+#### Scenario 2: Network Connectivity Failure
+
+**Test setup:** I turned off the internet/network connection and ran the script again to observe how it handled connectivity failures.
+
+**Observed results:**
+
+| Test | Result | Observation |
+|---|---|---|
+| Gateway Connectivity | FAIL | 4 packets received, 6 lost |
+| Internet Connectivity | FAIL | 4 packets lost, 100% loss |
+| DNS Resolution | FAIL | Domain name could not be resolved |
+
+**Gateway packet statistics:**
+
+```text
+Packets Sent: 10
+Packets Received: 4
+Packets Lost: 6
+Packet Loss: 60%
+Gateway Test: FAIL
+```
+
+**Internet test:**
+
+```text
+Internet Test: FAIL
+```
+
+**DNS test:**
+
+```text
+DNS Test: FAIL
+Unable to resolve domain name.
+```
+
+**Additional observation:**
+
+During the gateway test, the first four ping requests received replies. The remaining six requests displayed timeout and `General failure` messages.
+
+This indicates that local network communication was also interrupted during the test. A WAN-only internet outage would normally leave the local gateway reachable, so the gateway packet loss suggests that the local connection or network interface was affected as well.
+
+**Result:** The script successfully detected packet loss, failed external connectivity, and DNS resolution failure.
+
+---
+
+### Key Learnings
+
+Through this exercise, I practised:
+
+1. Executing Windows networking commands through Python's `subprocess` module.
+2. Extracting useful information from command-line output using Regular Expressions.
+3. Understanding packet transmission, packet loss, and latency statistics.
+4. Testing local gateway connectivity separately from external internet reachability.
+5. Performing DNS resolution using Python's `socket` module.
+6. Implementing basic PASS/FAIL validation and exception handling.
+
+### Future Improvements
+
+- Identify the active Wi-Fi adapter when multiple network interfaces are present.
+- Add latency threshold-based validation.
+- Generate a consolidated network health report.
+- Save diagnostic results to a log file.
+- Extend connectivity testing to additional network destinations.
+
+**Day 4 Outcome:** Successfully developed a Python network diagnostics script capable of checking gateway connectivity, packet loss, internet reachability, and DNS resolution under successful and failed network conditions.
+
+
 ## Project Status
 
 Currently under development.
