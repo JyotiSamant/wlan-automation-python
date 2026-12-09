@@ -1,0 +1,8 @@
+TC001,Wi-Fi Connection Test,PASS
+TC002,Wi-Fi Security Test,PASS
+TC003,Wi-Fi Signal Strength Test,FAIL
+TC004,Wi-Fi Throughput Test,PASS
+TC005,Wi-Fi Roaming Test,NOT EXECUTED
+TC006,Wi-Fi Stability Test,FAIL
+TC007,Wi-Fi Band Test
+TC008,Wi-Fi Band Validation Test,UNKNOWN

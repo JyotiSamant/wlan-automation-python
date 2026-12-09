@@ -1,0 +1,10 @@
+{
+    "total_test_cases": 7,
+    "valid_test_cases": 6,
+    "passed": 3,
+    "failed": 2,
+    "not_executed": 1,
+    "invalid": 1,
+    "malformed": 1,
+    "pass_percentage": 50.0
+}
