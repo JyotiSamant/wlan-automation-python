@@ -1,0 +1,46 @@
+=== Router Information ===
+Brand: TP-Link, SSID: Home_WiFi, Signal Strength: 85%
+
+=== Adapter Information ===
+Brand: Netgear, SSID: Office_WiFi, Signal Strength: 75%
+
+=== Individual Connection Results ===
+Router connected securely to Home_WiFi using WPA3
+Wi-Fi Adapter connected to Office_WiFi
+
+Total Devices: 2
+
+=== Polymorphism: Device Connections ===
+Router connected securely to Home_WiFi using WPA3
+Wi-Fi Adapter connected to Office_WiFi
+
+=== Signal Strength Validation ===
+Updated Router Signal: 65
+Validation Error: Signal strength must be a number between 0 and 100
+Router Signal After Invalid Update: 65
+Validation Error: Signal strength must be a number between 0 and 100
+Adapter Signal After Invalid Update: 75
+
+=== Device Count Validation ===
+Initial Device Count: 2
+After Valid Device Creation: 3
+Device Creation Error: Signal strength must be a number between 0 and 100
+After Invalid Device Creation: 3
+After Updating Existing Device: 3
+
+=== Final Boundary Testing ===
+TC06: Minimum Signal Accepted: 0
+TC07: Maximum Signal Accepted: 100
+TC08: PASS - Signal strength must be a number between 0 and 100
+TC09: PASS - Signal strength must be a number between 0 and 100
+
+=== Signal Strength Data Type Testing ===
+TC10: PASS - Signal strength must be a number between 0 and 100
+TC11: PASS - Signal strength must be a number between 0 and 100
+
+=== Abstract Class Validation ===
+TC12: PASS - Abstract class cannot be instantiated
+Reason: Can't instantiate abstract class WifiDevice without an implementation for abstract method 'connect'
+
+=== Final Project Summary ===
+Total Successfully Created Devices: 5
